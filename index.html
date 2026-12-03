@@ -128,31 +128,49 @@
   .poi-card--feature .poi-img { aspect-ratio: unset; width: 100%; height: auto; max-height: 480px; object-fit: contain; background: var(--cream); }
   .poi-addr { display: block; font-size: 12.5px; color: var(--gold); letter-spacing: .03em; margin: 3px 0 4px; font-style: normal; }
 
-  .rsvp { background: var(--moss-deep); color: var(--paper); }
+  .rsvp { background: var(--moss-deep); color: var(--paper); min-height: calc(100svh - 180px); display: flex; align-items: center; }
+  .rsvp .wrap { width: 100%; }
   .rsvp .section-title, .rsvp .section-sub { color: var(--paper); }
-  .form { max-width: 540px; margin: 36px auto 0; text-align: left; }
-  .field { display: block; border: none; margin-bottom: 24px; }
-  .label { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 11px; color: #e6dfcf; }
-  .label em { text-transform: none; letter-spacing: 0; opacity: .65; font-style: italic; }
-  input[type="text"], select, textarea { width: 100%; font-family: 'Jost', sans-serif; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid transparent; border-radius: 4px; padding: 14px 16px; }
-  textarea { resize: vertical; }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(176,118,62,.3); }
-  .choices { display: flex; gap: 12px; }
-  .choices.wrap { flex-wrap: wrap; }
-  .choice { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; background: rgba(250,247,240,.1); border: 1px solid rgba(250,247,240,.35); border-radius: 4px; padding: 14px 16px; cursor: pointer; font-size: 15px; transition: background .15s, border-color .15s; }
-  .choice:hover { background: rgba(250,247,240,.18); }
-  .choice.on { background: var(--gold); border-color: var(--gold); color: #fff; }
-  .submit { width: 100%; background: var(--gold); color: #fff; border: none; padding: 17px; border-radius: 999px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; margin-top: 6px; font-family: 'Jost', sans-serif; transition: filter .2s, transform .2s; }
-  .submit:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
-  .submit:disabled { opacity: .6; cursor: default; }
-  .err { display: block; color: #ffd9b8; font-size: 13px; margin-top: 8px; }
-  .err.center { text-align: center; }
-  .hidden { display: none; }
-  .thanks { max-width: 480px; margin: 36px auto 0; text-align: center; }
-  .thanks h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 32px; margin-bottom: 14px; }
-  .thanks p { line-height: 1.7; opacity: .92; }
-  .ghost-btn { margin-top: 26px; background: transparent; border: 1px solid rgba(250,247,240,.5); color: var(--paper); padding: 12px 28px; border-radius: 999px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; font-family: 'Jost', sans-serif; }
-  .ghost-btn:hover { background: rgba(250,247,240,.12); }
+  .rsvp-card {
+    max-width: 580px; margin: 36px auto 0; text-align: center;
+    background: rgba(250, 247, 240, 0.06); border: 1px solid rgba(250, 247, 240, 0.22);
+    border-radius: 8px; padding: clamp(32px, 5vw, 52px) clamp(24px, 5vw, 48px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+  }
+  .rsvp-eyebrow {
+    font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: #ecd4ad; margin-bottom: 10px;
+  }
+  .rsvp-venue {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 3.2vw, 28px);
+    font-weight: 500; color: var(--paper); margin-bottom: 20px;
+  }
+  .rsvp-copy {
+    font-size: 15.5px; line-height: 1.8; color: rgba(250, 247, 240, 0.88);
+    max-width: 440px; margin: 0 auto 24px;
+  }
+  .rsvp-qr-wrap {
+    display: inline-block; background: #fff; padding: 6px; border-radius: 10px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22); margin: 0 auto 14px;
+    line-height: 0; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .rsvp-qr-wrap:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28); }
+  .rsvp-qr { width: 180px; height: 180px; display: block; border-radius: 6px; }
+  .rsvp-or {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(250, 247, 240, 0.65); margin-bottom: 18px;
+  }
+  .rsvp-btn {
+    display: inline-block; text-decoration: none; background: var(--gold); color: #fff;
+    padding: 16px 48px; border-radius: 999px; font-family: 'Jost', sans-serif;
+    font-size: 12.5px; letter-spacing: .2em; text-transform: uppercase;
+    transition: transform .2s, filter .2s;
+  }
+  .rsvp-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .rsvp-deadline {
+    margin-top: 24px; font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 18px; color: #ecd4ad;
+  }
 
   .foot { text-align: center; padding: 46px 24px; background: var(--cream-2); }
   .foot .leaf { color: var(--gold); font-size: 22px; }
@@ -210,7 +228,7 @@
   <button data-page="schedule">Schedule</button>
   <button data-page="gallery">Gallery</button>
   <button data-page="poi">Things To Do</button>
-  <button data-page="rsvp">Save the Date</button>
+  <button data-page="rsvp">RSVP</button>
 </nav>
 
 <main class="page on" id="page-home">
@@ -228,7 +246,7 @@
     <p class="when anim-hero-meta">Sunday, April 25, 2027</p>
     <p class="where anim-hero-meta">Golden Gate Club &middot; San Francisco</p>
     <div class="countdown anim-hero-meta" id="countdown"></div>
-    <button class="cta anim-hero-cta" id="heroRsvp">Save the Date</button>
+    <button class="cta anim-hero-cta" id="heroRsvp">RSVP</button>
   </header>
 
   <section class="band story">
@@ -339,11 +357,19 @@
 <main class="page" id="page-rsvp">
   <section class="band rsvp">
     <div class="wrap">
-      <h2 class="section-title anim-title">Save the Date</h2>
-      <p class="section-sub">Fill out the info below and an invitation will follow</p>
-      <p class="section-sub" style="margin-top:6px;font-size:14px;opacity:0.75;">Please share your address by January 1, 2027</p>
-      <div class="rsvp-embed" style="max-width:680px;margin:26px auto 0;">
-        <iframe id="rsvpFrame" title="RSVP form" src="https://docs.google.com/forms/d/e/1FAIpQLSehfrpWXMMAmhIVV8-nu1hno4BzcQJ11cveiua7EPy-tKYR3g/viewform?embedded=true" width="100%" height="820" frameborder="0" marginheight="0" marginwidth="0" style="width:100%;border:none;border-radius:8px;display:block;background:var(--paper);transition:height .5s ease;">Loading the RSVP form&hellip;</iframe>
+      <h2 class="section-title anim-title">RSVP</h2>
+      <p class="section-sub">We would be honored to celebrate with you</p>
+      <div class="divider"></div>
+      <div class="rsvp-card">
+        <p class="rsvp-eyebrow">Sunday, April 25, 2027 &middot; 5:00 PM</p>
+        <p class="rsvp-venue">Golden Gate Club &middot; San Francisco</p>
+        <p class="rsvp-copy">We are collecting RSVPs through Zola. Scan the QR code or click below to look up the name on your invitation and submit your response.</p>
+        <a id="zolaQrLink" class="rsvp-qr-wrap" href="https://www.zola.com/wedding/tiuliandanand" target="_blank" rel="noopener noreferrer" aria-label="Scan or click to RSVP on Zola">
+          <img src="img/rsvp_qr.jpg" alt="QR code to RSVP on Zola" class="rsvp-qr" />
+        </a>
+        <p class="rsvp-or">Scan or click below</p>
+        <a id="zolaRsvpLink" class="rsvp-btn" href="https://www.zola.com/wedding/tiuliandanand" target="_blank" rel="noopener noreferrer">RSVP on Zola &rarr;</a>
+        <p class="rsvp-deadline">Kindly respond by <span id="rsvpDeadline">March 1st, 2027</span></p>
       </div>
     </div>
   </section>
@@ -356,18 +382,42 @@
 </footer>
 
 <script>
-  const SUPABASE_URL = "https://tdxpznbbzsuwptgxflnq.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_uojlArpPiD3h85ZVcqcFDg_kroLfteo";
+  // Easy-to-edit RSVP settings (update here anytime)
+  const ZOLA_RSVP_URL = "https://www.zola.com/wedding/tiuliandanand"; // Append "/rsvp" once RSVPs are enabled on Zola
+  const RSVP_DEADLINE = "March 1st, 2027";
+
   const TARGET = new Date("2027-04-25T16:00:00");
+  const PAGES = ["home", "schedule", "gallery", "poi", "rsvp"];
   const navBtns = document.querySelectorAll(".nav button");
-  function go(page) {
+
+  document.getElementById("zolaRsvpLink").href = ZOLA_RSVP_URL;
+  document.getElementById("zolaQrLink").href = ZOLA_RSVP_URL;
+  document.getElementById("rsvpDeadline").textContent = RSVP_DEADLINE;
+
+  function go(page, updateHash) {
+    if (PAGES.indexOf(page) === -1) page = "home";
     document.querySelectorAll(".page").forEach(function (p) { p.classList.remove("on"); });
     document.getElementById("page-" + page).classList.add("on");
     navBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.page === page); });
+    if (updateHash !== false) {
+      var nextUrl = page === "home" ? window.location.pathname + window.location.search : "#" + page;
+      history.replaceState(null, "", nextUrl);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   navBtns.forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.page); }); });
   document.getElementById("heroRsvp").addEventListener("click", function () { go("rsvp"); });
+
+  // Support direct links & QR codes like https://yoursite.com/#rsvp
+  function syncFromHash() {
+    var hashPage = window.location.hash.replace(/^#/, "").toLowerCase();
+    var target = PAGES.indexOf(hashPage) !== -1 ? hashPage : "home";
+    go(target, false);
+    return target;
+  }
+  var initialPage = syncFromHash();
+  window.addEventListener("hashchange", syncFromHash);
+
   const cd = document.getElementById("countdown");
   function renderCountdown() {
     const left = Math.max(0, TARGET - Date.now());
@@ -378,7 +428,6 @@
     }).join("");
   }
   renderCountdown(); setInterval(renderCountdown, 1000);
-  // RSVP is now an embedded Google Form (see the iframe in #page-rsvp).
 </script>
 
 <script>
@@ -491,57 +540,60 @@
       gsap.from(poiCards,{ y: 36, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out', delay: d + 0.3 });
 
     } else if (pageId === 'rsvp') {
-      var rsvpHdr = document.querySelectorAll('#page-rsvp .section-title, #page-rsvp .section-sub');
-      gsap.set(rsvpHdr, { opacity: 1, y: 0 });
-      gsap.from(rsvpHdr, { y: 22, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out', delay: d });
-      // The Google Form embed stays at full opacity (no fade) so it's never hidden.
+      var rsvpHdr = document.querySelectorAll('#page-rsvp .section-title, #page-rsvp .section-sub, #page-rsvp .divider');
+      var rsvpCard = document.querySelectorAll('#page-rsvp .rsvp-card');
+      gsap.set([rsvpHdr, rsvpCard], { opacity: 1, y: 0 });
+      gsap.from(rsvpHdr,  { y: 22, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out', delay: d });
+      gsap.from(rsvpCard, { y: 30, opacity: 0, duration: 0.75, ease: 'power3.out', delay: d + 0.25 });
     }
+  }
+
+  var storyInitialized = false;
+  function ensureStoryAnimations() {
+    if (!storyInitialized) {
+      storyInitialized = true;
+      storyAnimations();
+    }
+    ScrollTrigger.refresh();
   }
 
   /* ── Hero entrance: run as soon as DOM is ready, no need to wait for images */
   document.addEventListener('DOMContentLoaded', function () {
     heroEntrance();
     heroParallax();
+    if (typeof initialPage !== 'undefined' && initialPage !== 'home') {
+      animatePage(initialPage);
+    }
   });
 
   /* ── Patch the original go() to also trigger page animations ────────── */
   window.addEventListener('load', function () {
-    /* grab reference to original go() defined in the page script */
-    var _origGo = window.go;
-
     /* Wrap every nav button's click to call animatePage after the DOM swap */
     document.querySelectorAll('.nav button').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        setTimeout(function () { animatePage(btn.dataset.page); }, 30);
+        setTimeout(function () {
+          if (btn.dataset.page === 'home') ensureStoryAnimations();
+          else animatePage(btn.dataset.page);
+        }, 30);
       });
     });
     document.getElementById('heroRsvp').addEventListener('click', function () {
       setTimeout(function () { animatePage('rsvp'); }, 30);
     });
+    window.addEventListener('hashchange', function () {
+      var hashPage = window.location.hash.replace(/^#/, '').toLowerCase();
+      var target = ['home', 'schedule', 'gallery', 'poi', 'rsvp'].indexOf(hashPage) !== -1 ? hashPage : 'home';
+      setTimeout(function () {
+        if (target === 'home') ensureStoryAnimations();
+        else animatePage(target);
+      }, 30);
+    });
 
-    storyAnimations();
+    if (typeof initialPage === 'undefined' || initialPage === 'home') {
+      ensureStoryAnimations();
+    }
   });
 }());
-</script>
-
-<script>
-  // Mouse-parallax on hero-bg removed — it wrote style.transform directly to
-  // .hero-bg (parent of the CSS-animated .hero-track), desyncing compositor
-  // layers and causing the horizontal gap/flash on hover and pointerleave.
-
-  // RSVP form: the iframe fires a 2nd 'load' when it navigates to Google's
-  // "response recorded" confirmation page after submit. We can't read its
-  // (cross-origin) height, but on that 2nd load we shrink the frame so the
-  // short confirmation hugs without a tall empty area below it.
-  (function () {
-    var frame = document.getElementById('rsvpFrame');
-    if (!frame) return;
-    var loads = 0;
-    frame.addEventListener('load', function () {
-      loads += 1;
-      if (loads >= 2) frame.style.height = '340px';
-    });
-  })();
 </script>
 
 <div class="gal-modal" id="galModal" role="dialog" aria-modal="true">
