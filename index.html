@@ -71,7 +71,7 @@
   .count-label { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; margin-top: 8px; opacity: .85; }
 
   .story { background: var(--cream); padding-top: clamp(24px, 3vw, 40px); }
-  .story .section-title + .story-split { margin-top: 24px; }
+  .story .story-split:first-child { margin-top: 0; }
   .story-prose { max-width: 680px; margin: 0 auto; }
   .story-prose p { font-size: clamp(15px, 2vw, 17px); line-height: 1.9; margin-bottom: 20px; color: #3c443c; }
   .story-prose:first-of-type p:first-of-type::first-letter { font-family: 'Cormorant Garamond', serif; font-size: 56px; float: left; line-height: .8; padding: 6px 12px 0 0; color: var(--gold); }
@@ -250,7 +250,6 @@
 
   <section class="band story">
     <div class="wrap">
-      <h2 class="section-title">Anand&rsquo;s Serendipitous First Date in San Francisco</h2>
 
       <!-- Split 1: image0 left / opening paragraphs right -->
       <div class="story-split">
