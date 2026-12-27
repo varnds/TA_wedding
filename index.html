@@ -40,7 +40,6 @@
   .band { padding: clamp(56px, 9vw, 104px) 0; }
   .section-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; text-align: center; font-size: clamp(30px, 5.5vw, 50px); margin-bottom: 12px; }
   .section-sub { text-align: center; color: var(--moss); margin-bottom: 10px; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 19px; }
-  .divider { width: 60px; height: 1px; background: var(--gold); margin: 16px auto 0; }
 
   .hero {
     min-height: 94svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -71,7 +70,8 @@
   .count-num { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 6vw, 46px); line-height: 1; }
   .count-label { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; margin-top: 8px; opacity: .85; }
 
-  .story { background: var(--cream); }
+  .story { background: var(--cream); padding-top: clamp(24px, 3vw, 40px); }
+  .story .story-split:first-child { margin-top: 0; }
   .story-prose { max-width: 680px; margin: 0 auto; }
   .story-prose p { font-size: clamp(15px, 2vw, 17px); line-height: 1.9; margin-bottom: 20px; color: #3c443c; }
   .story-prose:first-of-type p:first-of-type::first-letter { font-family: 'Cormorant Garamond', serif; font-size: 56px; float: left; line-height: .8; padding: 6px 12px 0 0; color: var(--gold); }
@@ -199,10 +199,9 @@
   .img-reveal-wrap { overflow: hidden; border-radius: 4px; }
   .img-reveal-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
 
-  /* section-title & divider hidden until scroll */
+  /* section-title hidden until scroll */
   .section-title.anim-title,
-  .section-sub.anim-title,
-  .divider.anim-div { opacity: 0; }
+  .section-sub.anim-title { opacity: 0; }
 
   /* hero name splits */
   .hero h1 .word { display: inline-block; overflow: hidden; }
@@ -251,8 +250,6 @@
 
   <section class="band story">
     <div class="wrap">
-      <h2 class="section-title anim-title">Anand&rsquo;s Serendipitous First Date in San Francisco</h2>
-      <div class="divider" style="margin-bottom:48px"></div>
 
       <!-- Split 1: image0 left / opening paragraphs right -->
       <div class="story-split">
@@ -305,11 +302,10 @@
       <p class="section-sub">April 25, 2027 &middot; Golden Gate Club</p>
       <p class="section-sub">135 Fisher Loop, San Francisco, CA 94129</p>
       <p class="section-sub">Semi-Formal - Lehengas, sarees, tuxes, and gowns are welcome, and so are suits and cocktail dresses. In keeping with our reception aesthetic, we warmly encourage attire in black and white.</p>
-      <div class="divider"></div>
       <div class="timeline">
-        <div class="event"><div class="etime">5:00 PM<span class="edate">Apr 25</span></div><div><h3>Cocktail Hour</h3><p>Drinks and hors d&apos;oeuvres on the courtyard. Find your name, find a friend, take in the view.</p></div></div>
-        <div class="event"><div class="etime">6:30 PM<span class="edate">Apr 25</span></div><div><h3>Dinner &amp; Toasts</h3><p>A seated dinner with speeches from the people who know them best.</p></div></div>
-        <div class="event"><div class="etime">8:30 PM<span class="edate">Apr 25</span></div><div><h3>Dancing</h3><p>The floor opens and stays open. Comfortable shoes encouraged.</p></div></div>
+        <div class="event"><div class="etime">5:00 PM<span class="edate">Apr 25</span></div><div><h3>Cocktail Hour</h3></div></div>
+        <div class="event"><div class="etime">6:30 PM<span class="edate">Apr 25</span></div><div><h3>Dinner &amp; Toasts</h3></div></div>
+        <div class="event"><div class="etime">8:30 PM<span class="edate">Apr 25</span></div><div><h3>Dancing</h3></div></div>
       </div>
       <div class="sched-photo"><img src="img/image5.jpeg" alt="" loading="eager"></div>
     </div>
@@ -321,7 +317,6 @@
     <div class="wrap">
       <h2 class="section-title anim-title">Gallery</h2>
       <p class="section-sub">Moments along the way</p>
-      <div class="divider"></div>
       <div class="masonry">
         <img src="img/gallery_cb92.jpg" alt="Tiuli and Anand's court marriage" data-caption="Tiuli and Anand's court marriage" loading="lazy" />
         <img src="img/gallery_4fe3.jpg" alt="Photo from the first date (coffee shop or hostel?)" data-caption="Photo from the first date (coffee shop or hostel?)" loading="lazy" />
@@ -335,6 +330,8 @@
         <img src="img/gallery_872d.jpg" alt="Tiuli's first birthday gift to Anand" data-caption="Tiuli's first birthday gift to Anand" loading="lazy" />
         <img src="img/gallery_59e9.jpg" alt="Anand's introduction to Bengali's ever-important Saraswathi Puja" data-caption="Anand's introduction to Bengali's ever-important Saraswathi Puja" loading="lazy" />
         <img src="img/gallery_1ce2.jpg" alt="Tiuli's first trip to Chennai" data-caption="Tiuli's first trip to Chennai" loading="lazy" />
+        <img src="img/gallery_tiuli_sari.webp" alt="Tiuli in a green sari" data-caption="Chennai muhurtham" loading="eager" width="1365" height="2048" style="height:auto" />
+        <img src="img/gallery_wedding_garlands.webp" alt="Tiuli and Anand wearing wedding garlands" data-caption="Chennai muhurtham" loading="eager" width="1206" height="796" style="height:auto" />
       </div>
     </div>
   </section>
@@ -345,7 +342,6 @@
     <div class="wrap">
       <h2 class="section-title anim-title">Things To Do</h2>
       <p class="section-sub">Making a weekend of it in San Francisco</p>
-      <div class="divider"></div>
       <div class="poi">
         <div class="poi-card poi-card--feature"><div class="poi-img-wrap"><img class="poi-img" src="img/poi_a2f7.jpg" alt="Piccino Presidio" loading="eager" /></div><div class="poi-body"><span class="tag">Brunch</span><h3>Brunch at Piccino Presidio</h3><span class="poi-addr">1 Letterman Drive, Building D, San Francisco, CA 94129</span><p><strong>Rated a top 20 SF brunch spot by The Infatuation.</strong> If you&rsquo;re heading out for a morning stroll through the Presidio, make Piccino your first stop. It might not be your first SF farm-to-table restaurant, but it may just become your favorite. Floor-to-ceiling windows flood the space with light, and the relaxed, airy room makes it easy to settle in and stay a while. The strawberry-chantilly french toast is a must-order &mdash; but yes, always get the pizza with an egg on top, and the spring green garlic with anchovy and chili oil is the move.</p><p>There&rsquo;s usually two-hour street parking in the area. The block of Lyon Street that runs parallel to the park, directly outside the restaurant, generally offers two-hour spaces.</p></div></div>
         <div class="poi-card poi-card--feature"><div class="poi-img-wrap"><img class="poi-img" src="img/poi_37a7.jpg" alt="Presidio Tunnel Tops" loading="eager" /></div><div class="poi-body"><span class="tag">View</span><h3>Stroll Along the Presidio Tunnel Tops &amp; Golden Gate Views</h3><span class="poi-addr">210 Lincoln Blvd, San Francisco, CA 94129</span><p>Just a 5 minute walk from our reception venue, the Golden Gate Club, Presidio Tunnel Tops offers some of the most panoramic and iconic views in all of San Francisco, overlooking the Golden Gate Bridge, Alcatraz, the Bay, and Crissy Field. You can spend the morning strolling through beautifully landscaped parks, relaxing in picnic areas throughout the grounds, and exploring the Presidio&rsquo;s historic former Army homes and buildings that give the area its unique charm and character.</p><p>On the weekends, the park also hosts a solid lineup of rotating food trucks, making it an easy spot to grab lunch, coffee, or snacks before getting ready for the reception!</p><ul class="poi-stops"><span class="stops-label">Best Stops</span><li>Golden Gate Overlook</li><li>Immigrant Point Overlook</li><li>Food truck gathering area at the Main Lawn</li><li>Historic Officers&rsquo; homes and Presidio architecture walks</li></ul></div></div>
@@ -357,13 +353,12 @@
 <main class="page" id="page-rsvp">
   <section class="band rsvp">
     <div class="wrap">
-      <h2 class="section-title anim-title">RSVP</h2>
+      <h2 class="section-title anim-title">RSVP &amp; Registry</h2>
       <p class="section-sub">We would be honored to celebrate with you</p>
-      <div class="divider"></div>
       <div class="rsvp-card">
         <p class="rsvp-eyebrow">Sunday, April 25, 2027 &middot; 5:00 PM</p>
         <p class="rsvp-venue">Golden Gate Club &middot; San Francisco</p>
-        <p class="rsvp-copy">We are collecting RSVPs through Zola. Scan the QR code or click below to look up your name and submit your response.</p>
+        <p class="rsvp-copy">We’re using Zola for both RSVPs and our registry. Scan the QR code or click below to look up your name and submit your response.</p>
         <a id="zolaQrLink" class="rsvp-qr-wrap" href="https://www.zola.com/wedding/tiuliandanand" target="_blank" rel="noopener noreferrer" aria-label="Scan or click to RSVP on Zola">
           <img src="img/rsvp_qr.jpg" alt="QR code to RSVP on Zola" class="rsvp-qr" />
         </a>
@@ -472,11 +467,6 @@
 
   /* ── Story section ───────────────────────────────────────────────────── */
   function storyAnimations() {
-    gsap.from('#page-home .section-title, #page-home .section-sub, #page-home .divider', {
-      y: 24, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out',
-      scrollTrigger: { trigger: '#page-home .band.story', start: 'top 82%' }
-    });
-
     // Story editorial layout animations
     document.querySelectorAll('.story-prose p, .story-split-text p, .story-final p').forEach(function(p) {
       gsap.set(p, { opacity: 1, y: 0 });
@@ -496,7 +486,7 @@
   function animatePage(pageId) {
     var d = 0.08;
     if (pageId === 'schedule') {
-      var schHdr = document.querySelectorAll('#page-schedule .section-title, #page-schedule .section-sub, #page-schedule .divider');
+      var schHdr = document.querySelectorAll('#page-schedule .section-title, #page-schedule .section-sub');
       var schEvt = document.querySelectorAll('#page-schedule .event');
       gsap.set([schHdr, schEvt], { opacity: 1, x: 0, y: 0 });
       gsap.from(schHdr, { y: 22, opacity: 0, duration: 0.75, stagger: 0.1,  ease: 'power3.out', delay: d });
@@ -512,7 +502,7 @@
         });
 
     } else if (pageId === 'gallery') {
-      gsap.fromTo('#page-gallery .section-title, #page-gallery .section-sub, #page-gallery .divider',
+      gsap.fromTo('#page-gallery .section-title, #page-gallery .section-sub',
         { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, stagger: 0.1, ease: 'power3.out', delay: d });
       var imgs = Array.from(document.querySelectorAll('#page-gallery .masonry img'));
       /* ensure visible first, then animate in — avoids stuck-at-0 if tween is slow */
@@ -533,14 +523,14 @@
       });
 
     } else if (pageId === 'poi') {
-      var poiHdr = document.querySelectorAll('#page-poi .section-title, #page-poi .section-sub, #page-poi .divider');
+      var poiHdr = document.querySelectorAll('#page-poi .section-title, #page-poi .section-sub');
       var poiCards = document.querySelectorAll('.poi-card');
       gsap.set([poiHdr, poiCards], { opacity: 1, y: 0 });
       gsap.from(poiHdr,  { y: 22, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out', delay: d });
       gsap.from(poiCards,{ y: 36, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out', delay: d + 0.3 });
 
     } else if (pageId === 'rsvp') {
-      var rsvpHdr = document.querySelectorAll('#page-rsvp .section-title, #page-rsvp .section-sub, #page-rsvp .divider');
+      var rsvpHdr = document.querySelectorAll('#page-rsvp .section-title, #page-rsvp .section-sub');
       var rsvpCard = document.querySelectorAll('#page-rsvp .rsvp-card');
       gsap.set([rsvpHdr, rsvpCard], { opacity: 1, y: 0 });
       gsap.from(rsvpHdr,  { y: 22, opacity: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out', delay: d });
